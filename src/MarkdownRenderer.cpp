@@ -4,12 +4,32 @@
 #include <QStringList>
 
 #ifdef MDLITE_HAVE_CMARK_GFM
-#include <cmark-gfm-core-extensions.h>
-#include <cmark-gfm-extension_api.h>
 #include <cmark-gfm.h>
 
 #include <cstdlib>
 #include <mutex>
+
+// Os headers das extensões variam por distribuição: o upstream/Arch os
+// instala junto ao cmark-gfm.h, enquanto o pacote do Debian/Ubuntu
+// (libcmark-gfm-dev) os omite ou move para o subdiretório cmark-gfm/.
+// Nesses casos declaramos as três funções usadas (ABI pública e estável).
+#if __has_include(<cmark-gfm-core-extensions.h>)
+#include <cmark-gfm-core-extensions.h>
+#else
+extern "C" void cmark_gfm_core_extensions_ensure_registered(void);
+#endif
+
+#if __has_include(<cmark-gfm-extension_api.h>)
+#include <cmark-gfm-extension_api.h>
+#elif __has_include(<cmark-gfm/cmark-gfm-extension_api.h>)
+#include <cmark-gfm/cmark-gfm-extension_api.h>
+#else
+extern "C" {
+cmark_syntax_extension *cmark_find_syntax_extension(const char *name);
+int cmark_parser_attach_syntax_extension(cmark_parser *parser,
+                                         cmark_syntax_extension *extension);
+}
+#endif
 #endif
 
 namespace {
