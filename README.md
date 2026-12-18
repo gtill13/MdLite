@@ -36,7 +36,7 @@ Requisitos: CMake ≥ 3.16, compilador C++17 e Qt 6 Widgets. Opcional:
 sudo pacman -S cmake qt6-base cmark-gfm gcc
 
 # Ubuntu/Debian
-sudo apt install cmake g++ qt6-base-dev pkg-config libcmark-gfm-dev
+sudo apt install cmake g++ qt6-base-dev pkg-config libcmark-gfm-dev libcmark-gfm-extensions-dev
 
 make build   # configura + compila em build/
 make run     # build + executa (make run FILE=nota.md abre um arquivo)
