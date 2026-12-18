@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#232a35"/>
+  <!-- Folha de documento -->
+  <path d="M176 116h110l64 64v216H176z" fill="#f4f6f8"/>
+  <path d="M286 116v64h64z" fill="#c9d2dc"/>
+  <rect x="208" y="216" width="96" height="18" rx="9" fill="#9fb0c0"/>
+  <rect x="208" y="252" width="112" height="18" rx="9" fill="#9fb0c0"/>
+  <rect x="208" y="288" width="80" height="18" rx="9" fill="#9fb0c0"/>
+  <!-- "M" de Markdown -->
+  <polyline points="96,396 96,288 144,340 192,288 192,396" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seta para baixo (renderizar) -->
+  <line x1="320" y1="288" x2="320" y2="384" stroke="#ffb340" stroke-width="26" stroke-linecap="round"/>
+  <polyline points="284,348 320,388 356,348" fill="none" stroke="#ffb340" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

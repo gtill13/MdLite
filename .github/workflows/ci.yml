@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update
+          # libcmark-gfm-dev fornece libcmark-gfm.pc (headers + libs).
+          # Se o pacote não existir no repositório, o build cai para o
+          # renderer embutido -- que o passo "renderer embutido" testa.
+          sudo apt-get install -y qt6-base-dev pkg-config libcmark-gfm-dev || \
+            sudo apt-get install -y qt6-base-dev pkg-config
+
+      - name: Configurar (Release, cmark-gfm se disponível)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Testar
+        working-directory: build
+        run: QT_QPA_PLATFORM=offscreen ctest --output-on-failure
+
+      - name: Renderer embutido (fallback sem cmark-gfm)
+        run: |
+          cmake -S . -B build-bundled -DCMAKE_BUILD_TYPE=Release \
+            -DMDLITE_FORCE_BUNDLED_RENDERER=ON
+          cmake --build build-bundled -j"$(nproc)"
+          QT_QPA_PLATFORM=offscreen ctest --test-dir build-bundled --output-on-failure

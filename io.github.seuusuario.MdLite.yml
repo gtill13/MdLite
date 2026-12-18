@@ -1,0 +1,33 @@
+app-id: io.github.seuusuario.MdLite # TODO: trocar "seuusuario" pelo seu usuário GitHub
+runtime: org.kde.Platform
+runtime-version: '6.8'
+sdk: org.kde.Sdk
+command: MdLite
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # MVP: acesso ao home para abrir/salvar arquivos .md arbitrários.
+  # (Uma versão mais restrita usaria portais/xdg-documents.)
+  - --filesystem=home
+modules:
+  - name: cmark-gfm
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMARK_TESTS=OFF
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: git
+        url: https://github.com/github/cmark-gfm.git
+        tag: 0.29.0.gfm.13
+        commit: 587a12bb54d95ac37241377e6ddc93ea0e45439b
+  - name: mdlite
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DMDLITE_USE_CMARK_GFM=ON
+    sources:
+      - type: dir
+        path: .
