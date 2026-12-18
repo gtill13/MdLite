@@ -1,4 +1,4 @@
-app-id: io.github.seuusuario.MdLite # TODO: trocar "seuusuario" pelo seu usuário GitHub
+app-id: io.github.gtill13.MdLite
 runtime: org.kde.Platform
 runtime-version: '6.8'
 sdk: org.kde.Sdk

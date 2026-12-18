@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.seuusuario.MdLite</id>
+  <id>io.github.gtill13.MdLite</id>
   <name>MdLite</name>
   <summary>A minimalist Markdown editor for Linux</summary>
   <summary xml:lang="pt_BR">Um editor de Markdown minimalista para Linux</summary>
@@ -13,18 +13,18 @@
     um editor monoespaçado e preview dividido, e segue o tema do sistema
     Qt/KDE.</p>
   </description>
-  <launchable type="desktop-id">io.github.seuusuario.MdLite.desktop</launchable>
+  <launchable type="desktop-id">io.github.gtill13.MdLite.desktop</launchable>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <developer id="io.github.seuusuario">
-    <name>seuusuario</name>
+  <developer id="io.github.gtill13">
+    <name>gtill13</name>
   </developer>
   <provides>
     <binary>MdLite</binary>
     <mediatype>text/markdown</mediatype>
     <mediatype>text/x-markdown</mediatype>
   </provides>
-  <url type="homepage">https://github.com/seuusuario/MdLite</url>
+  <url type="homepage">https://github.com/gtill13/MdLite</url>
   <releases>
     <release version="0.1.0" date="2026-12-18"/>
   </releases>

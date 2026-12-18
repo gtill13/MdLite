@@ -1,6 +1,6 @@
 CMAKE ?= cmake
 BUILD_DIR ?= build
-APP_ID := io.github.seuusuario.MdLite
+APP_ID := io.github.gtill13.MdLite
 FILE ?=
 
 .PHONY: build run test flatpak-build flatpak-run clean

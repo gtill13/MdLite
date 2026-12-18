@@ -51,15 +51,19 @@ Requer `flatpak` e `flatpak-builder` com o repositório Flathub configurado.
 
 ```sh
 make flatpak-build   # usa org.kde.Platform/Sdk e compila o cmark-gfm do fonte
-flatpak run io.github.seuusuario.MdLite
+flatpak run io.github.gtill13.MdLite
 # ou pelo Makefile: make flatpak-run
 ```
 
-## Antes de publicar no GitHub
+## Publicar no GitHub
 
-Substitua `seuusuario` pelo seu usuário em todos os arquivos
-(`io.github.seuusuario.MdLite.*`, `src/main.cpp`, `CMakeLists.txt`) — ou rode
-`sed -i 's/seuusuario/SEU_USUARIO/g' $(git ls-files)` depois do primeiro commit.
+O app-id `io.github.gtill13.MdLite` já está configurado em todos os arquivos.
+Crie um repositório vazio **MdLite** em github.com/gtill13 e envie com:
+
+```sh
+git remote add origin https://github.com/gtill13/MdLite.git
+git push -u origin main
+```
 
 ## Estrutura
 

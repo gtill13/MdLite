@@ -90,7 +90,7 @@ if(BUILD_TESTING)
 endif()
 
 # --- Instalação ---------------------------------------------------------------
-set(APP_ID io.github.seuusuario.MdLite) # TODO: substituir "seuusuario" pelo seu usuário GitHub
+set(APP_ID io.github.gtill13.MdLite)
 
 install(TARGETS MdLite RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES ${APP_ID}.desktop

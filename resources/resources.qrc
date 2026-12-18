@@ -1,5 +1,5 @@
 <RCC>
   <qresource prefix="/">
-    <file alias="icons/io.github.seuusuario.MdLite.svg">io.github.seuusuario.MdLite.svg</file>
+    <file alias="icons/io.github.gtill13.MdLite.svg">io.github.gtill13.MdLite.svg</file>
   </qresource>
 </RCC>
